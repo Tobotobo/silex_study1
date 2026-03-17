@@ -1,0 +1,18 @@
+services:
+  silex:
+    image: silexlabs/silex
+    ports:
+      - "6805:6805"
+    volumes:
+      - silex_data:/silex/silex
+
+  nginx:
+    image: nginx:latest
+    ports:
+      - "80:80"
+    volumes:
+      - silex_data:/silex
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+
+volumes:
+  silex_data: {}
